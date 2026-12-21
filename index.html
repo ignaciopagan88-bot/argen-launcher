@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Argen Launcher: launcher de Minecraft para Windows</title>
 <meta name="description" content="Launcher de Minecraft gratis para Windows con instancias, mods de Modrinth, shaders, Fabric, Forge, NeoForge, Quilt, OptiFine y cuentas de Ely.by.">
-<meta name="theme-color" content="#6fb8f2">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Argen Launcher">
 <meta property="og:description" content="Launcher de Minecraft para Windows: instancias, mods, shaders y cuentas de Ely.by.">
 <meta property="og:image" content="img/instancias.webp">
@@ -21,13 +21,14 @@
 @font-face { font-family: "Rubik"; font-weight: 300 800; font-display: swap; src: url("fonts/rubik-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
-  --sky-top: #3b88d0; --sky-low: #bfe3ff;
-  --grass: #5da83a; --grass-light: #86cc5c; --grass-dark: #2f6a1b;
-  --dirt: #6e4527; --stone: #565a60; --deep: #33363c; --bedrock: #151619;
-  --night: #0c0d10;
-  --cream: #fff4e3; --dirt-muted: #ecd3b6; --stone-muted: #e3e6ea; --deep-muted: #c3c8cf;
-  --sky-ink: #071523; --sky-muted: #071523;
-  --diamond: #5ee6dc; --gold: #f5c842; --redstone: #ef5a4c; --lapis: #6d93ff; --emerald: #3ddc84;
+  --neon: #00b7ff; --neon-soft: #5cd2ff; --neon-pale: #c9f0ff; --line: #0b5c80; --line-dim: #0a2a3a; --panel: #03070b;
+  --grid: linear-gradient(rgb(0 183 255 / .05) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgb(0 183 255 / .05) 1px, transparent 1px) 0 0 / 32px 32px;
+  --grass: var(--neon); --grass-light: #7fdcff; --grass-dark: #0078a8;
+  --dirt: #04121b; --stone: #030d15; --deep: #02080e; --bedrock: #000;
+  --night: #000;
+  --cream: #e4f5ff; --dirt-muted: #9cc3d8; --stone-muted: #9cc3d8; --deep-muted: #9cc3d8;
+  --sky-ink: #e4f5ff; --sky-muted: #9cc3d8;
+  --diamond: #5cd2ff; --gold: #5cd2ff; --redstone: #7aa8ff; --lapis: #2f6bff; --emerald: #00e0d0;
   --pixel: "Pixelify Sans", "Rubik", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --edge: 24px;
@@ -36,11 +37,11 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bedrock); }
 body {
-  margin: 0; color: var(--cream); background: var(--sky-top);
+  margin: 0; color: var(--cream); background: #000;
   font: 400 1.0625rem/1.6 "Rubik", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
-::selection { background: var(--gold); color: #1a1200; }
+::selection { background: var(--neon); color: #00141d; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -53,22 +54,21 @@ p { margin: 0 0 16px; }
 
 /* --- Bloques: botones que se hunden al apretarlos --- */
 .block-btn {
-  --face: #4c962d; --hi: var(--grass-light); --lo: var(--grass-dark);
+  --face: var(--neon); --hi: var(--grass-light); --lo: var(--grass-dark);
   position: relative; display: inline-flex; align-items: center; gap: 14px;
-  font: 700 1.3rem/1 var(--pixel); color: #fff; text-decoration: none; cursor: pointer;
-  padding: 18px 28px 22px; background: var(--face); border: 4px solid #10200a;
-  box-shadow: inset 0 4px 0 var(--hi), inset 4px 0 0 var(--hi), inset 0 -8px 0 var(--lo), inset -4px 0 0 var(--lo);
-  text-shadow: 0 2px 0 rgb(0 0 0 / .35);
+  font: 700 1.3rem/1 var(--pixel); color: #00141d; text-decoration: none; cursor: pointer;
+  padding: 18px 28px 22px; background: var(--face); border: 4px solid #00131c;
+  box-shadow: inset 0 4px 0 var(--hi), inset 4px 0 0 var(--hi), inset 0 -8px 0 var(--lo), inset -4px 0 0 var(--lo), 0 0 32px rgb(0 183 255 / .45);
   transition: transform .12s var(--ease-out), box-shadow .12s var(--ease-out), background-color .15s ease;
 }
 .block-btn svg { width: 24px; height: 24px; flex: none; }
-.block-btn:hover { --face: #53a033; }
+.block-btn:hover { --face: #33c5ff; color: #00141d; }
 .block-btn:active { transform: translateY(4px);
-  box-shadow: inset 0 4px 0 var(--hi), inset 4px 0 0 var(--hi), inset 0 -4px 0 var(--lo), inset -4px 0 0 var(--lo); }
+  box-shadow: inset 0 4px 0 var(--hi), inset 4px 0 0 var(--hi), inset 0 -4px 0 var(--lo), inset -4px 0 0 var(--lo), 0 0 18px rgb(0 183 255 / .35); }
 .text-link { font-weight: 600; padding: 10px 4px; }
 
 /* --- Encabezado --- */
-header { position: sticky; top: 0; z-index: 20; background: var(--night); border-bottom: 4px solid #000; }
+header { position: sticky; top: 0; z-index: 20; background: #000; border-bottom: 1px solid var(--line-dim); }
 header .wrap { display: flex; align-items: center; gap: 30px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff;
   font: 700 1.45rem/1 var(--pixel); }
@@ -76,29 +76,29 @@ header .wrap { display: flex; align-items: center; gap: 30px; height: 64px; }
 nav { display: flex; gap: 26px; margin-left: auto; }
 nav a { text-decoration: none; color: var(--deep-muted); font-weight: 500; padding: 6px 0; border-bottom: 3px solid transparent;
   transition: color .15s ease, border-color .15s ease; }
-nav a:hover { color: #fff; border-color: var(--grass); }
+nav a:hover { color: #fff; border-color: var(--neon); }
 .lang { font: 700 1rem/1 var(--pixel); color: #fff; cursor: pointer; padding: 9px 12px 11px;
-  background: #2b2e34; border: 3px solid #000;
-  box-shadow: inset 0 3px 0 #4a4e56, inset 0 -4px 0 #1b1d21;
+  background: var(--panel); border: 2px solid var(--line);
   transition: transform .12s var(--ease-out); }
-.lang:hover { background: #363a41; }
+.lang:hover { border-color: var(--neon); background: #06202d; }
 .lang:active { transform: translateY(2px); }
 
 /* --- Capas: cada sección es un estrato del mundo --- */
-.layer { position: relative; padding: 112px 0 120px; background: url("img/ruido.svg") 0 0 / 96px 96px, var(--bg); }
+.layer { position: relative; padding: 112px 0 120px; background: url("img/ruido.svg") 0 0 / 96px 96px, var(--grid), var(--bg); }
 .layer::before { /* dientes de píxel que se meten en la capa de arriba */
   content: ""; position: absolute; left: 0; right: 0; top: calc(var(--edge) * -1); height: var(--edge);
   background: url("img/ruido.svg") 0 0 / 96px 96px, var(--tooth, var(--bg));
   -webkit-mask: var(--teeth) 0 0 / 96px var(--edge) repeat-x; mask: var(--teeth) 0 0 / 96px var(--edge) repeat-x;
 }
-.layer.dirt { --bg: var(--dirt); --tooth: var(--grass); border-top: 16px solid var(--grass); color: var(--cream); }
-.layer.dirt::before { top: calc(var(--edge) * -1 - 16px); }
+.layer.dirt { --bg: var(--dirt); --tooth: var(--neon); border-top: 4px solid var(--neon); color: var(--cream);
+  box-shadow: 0 -10px 40px rgb(0 183 255 / .35); }
+.layer.dirt::before { top: calc(var(--edge) * -1 - 4px); filter: drop-shadow(0 0 8px rgb(0 183 255 / .6)); }
 .layer.dirt::after { /* el pasto que cuelga sobre la tierra */
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: var(--grass);
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: rgb(0 183 255 / .45);
   -webkit-mask: var(--teeth) 48px 0 / 96px 12px repeat-x; mask: var(--teeth) 48px 0 / 96px 12px repeat-x;
   transform: scaleY(-1);
 }
-.layer.stone { --bg: var(--stone); color: #fff; }
+.layer.stone { --bg: var(--stone); color: #fff; border-top: 1px solid var(--line-dim); }
 .layer.deep { --bg: var(--deep); color: #fff; }
 .layer.bedrock { --bg: var(--bedrock); color: #fff; padding-bottom: 0; }
 .lead-dirt { color: var(--dirt-muted); }
@@ -108,33 +108,25 @@ nav a:hover { color: #fff; border-color: var(--grass); }
 
 /* --- Cielo y portada --- */
 .sky { position: relative; overflow: hidden; padding: 64px 0 96px; color: var(--sky-ink);
-  background: linear-gradient(var(--sky-top), #3f8dd4 55%, var(--sky-low) 100%); }
-.sun { position: absolute; top: 56px; right: 7%; width: 72px; height: 72px; background: #fff4b0;
-  box-shadow: 0 0 0 14px rgb(255 244 176 / .35), 0 0 0 30px rgb(255 244 176 / .16); }
-.cloud { position: absolute; height: 28px; background: #fff; opacity: .9; }
-.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; height: 28px; }
-.cloud::before { left: 20%; width: 45%; top: -20px; }
-.cloud::after { left: 52%; width: 30%; top: -12px; height: 20px; }
-.c1 { top: 22px; left: 4%; width: 150px; }
-.c2 { bottom: 36px; left: 30%; width: 110px; opacity: .7; }
-.c3 { top: 40px; left: 62%; width: 190px; }
+  background: radial-gradient(60vw 60vw at 8% 0%, rgb(0 183 255 / .16), transparent 70%),
+    radial-gradient(42vw 42vw at 78% 45%, rgb(0 183 255 / .14), transparent 70%), var(--grid), #000; }
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px; align-items: center; }
 .hero h1 { font-size: clamp(2.7rem, 5.9vw, 5.5rem); color: #fff; margin-bottom: 26px;
-  text-shadow: 0 5px 0 #1d4f80, 0 10px 0 rgb(13 35 56 / .25); }
-.hero h1 em { font-style: normal; color: #fff7c2; }
-.hero .lead { font-size: 1.25rem; line-height: 1.5; color: var(--sky-ink); max-width: 36ch; margin-bottom: 34px; font-weight: 500; }
+  text-shadow: 0 0 32px rgb(0 183 255 / .35); }
+.hero h1 em { font-style: normal; color: var(--neon); text-shadow: 0 0 24px rgb(0 183 255 / .6); }
+.hero .lead { font-size: 1.25rem; line-height: 1.5; color: var(--sky-muted); max-width: 36ch; margin-bottom: 34px; font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .actions .text-link { color: var(--sky-ink); }
 .meta { margin-top: 18px; font-size: .95rem; color: var(--sky-muted); font-weight: 500; }
 .island { position: relative; aspect-ratio: 1 / 1; width: 100%; max-height: 640px; }
 .island canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
 .hint { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap;
-  font: 500 .95rem/1 var(--pixel); color: var(--sky-muted); background: rgb(255 255 255 / .55);
-  padding: 8px 12px; border: 2px solid rgb(13 35 56 / .25); }
+  font: 500 .95rem/1 var(--pixel); color: var(--sky-muted); background: var(--panel);
+  padding: 8px 12px; border: 2px solid var(--line); }
 
 /* --- Capturas en marcos de bloque --- */
-.frame { background: #23252a; padding: 8px; border: 4px solid #000;
-  box-shadow: inset 0 4px 0 #4a4e56, inset 4px 0 0 #4a4e56, inset 0 -4px 0 #111, inset -4px 0 0 #111; }
+.frame { background: var(--panel); padding: 6px; border: 2px solid var(--neon);
+  box-shadow: 0 0 0 1px rgb(0 183 255 / .15), 0 24px 80px rgb(0 183 255 / .16), 0 12px 40px rgb(0 0 0 / .8); }
 .frame img { image-rendering: auto; }
 figure { margin: 0; }
 figcaption { margin-top: 14px; font-size: .98rem; }
@@ -153,11 +145,11 @@ figcaption { margin-top: 14px; font-size: .98rem; }
 
 /* La barra de loaders, como la barra de objetos */
 .hotbar { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0; margin: 26px 0 0; padding: 4px; list-style: none;
-  background: #1b1c20; border: 4px solid #000; width: fit-content; max-width: 100%; }
+  background: var(--panel); border: 2px solid var(--line); width: fit-content; max-width: 100%; }
 .hotbar li { position: relative; flex: none; padding: 12px 8px 10px; font: 600 .82rem/1 var(--pixel); color: #fff;
-  border: 3px solid #4a4e56; margin: 2px; background: #2b2e34; cursor: default;
+  border: 2px solid var(--line-dim); margin: 2px; background: #02090e; cursor: default;
   transition: border-color .15s ease, background-color .15s ease, transform .15s var(--ease-out); }
-.hotbar li.on { border-color: #fff; background: #3b3f47; transform: translateY(-3px); }
+.hotbar li.on { border-color: var(--neon); background: #06202d; transform: translateY(-3px); box-shadow: 0 0 16px rgb(0 183 255 / .45); }
 
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 64px; align-items: start; }
 .duo .frame { max-width: 360px; }
@@ -170,7 +162,7 @@ figcaption { margin-top: 14px; font-size: .98rem; }
 .ores li:nth-child(even) { transform: translateY(56px); }
 .ores li:nth-child(4n+3) { padding-left: 48px; }
 .ores svg { width: 88px; height: 88px; image-rendering: pixelated;
-  box-shadow: 0 0 0 6px #2a2c31, 0 0 0 10px rgb(0 0 0 / .35); }
+  box-shadow: 0 0 0 6px #03111a, 0 0 0 8px var(--line), 0 0 28px rgb(0 183 255 / .25); }
 .ores b { display: block; font: 700 1.3rem/1.15 var(--pixel); color: #fff; margin-bottom: 6px; }
 .ores span { color: var(--deep-muted); }
 
@@ -179,18 +171,17 @@ figcaption { margin-top: 14px; font-size: .98rem; }
 .download .logo { width: 88px; height: 88px; margin-bottom: 26px; image-rendering: pixelated; }
 .download .meta { color: var(--deep-muted); }
 .download .meta a { color: var(--diamond); }
-.steps { margin: 0; padding: 28px; list-style: none; counter-reset: step; background: #26282d; border: 4px solid #000;
-  box-shadow: inset 0 4px 0 #44474e, inset 0 -4px 0 #18191c; }
+.steps { margin: 0; padding: 28px; list-style: none; counter-reset: step; background: var(--panel); border: 2px solid var(--line); }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 12px 0; }
-.steps li + li { border-top: 3px dashed rgb(255 255 255 / .1); }
+.steps li + li { border-top: 1px solid var(--line-dim); }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 36px; height: 36px;
-  font: 700 1.2rem/1 var(--pixel); color: #102a28; background: var(--diamond);
-  box-shadow: inset 0 3px 0 #b9fff8, inset 0 -4px 0 #2a9e96; }
+  font: 700 1.2rem/1 var(--pixel); color: #00141d; background: var(--neon);
+  box-shadow: inset 0 3px 0 #7fdcff, inset 0 -4px 0 #0078a8, 0 0 14px rgb(0 183 255 / .4); }
 .steps b { color: #fff; }
 
 /* --- Roca madre: preguntas y pie --- */
 .faq details { max-width: 780px; }
-details { border-bottom: 3px dashed rgb(255 255 255 / .12); }
+details { border-bottom: 1px solid var(--line-dim); }
 summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 18px; align-items: center;
   padding: 22px 0; font: 700 1.3rem/1.2 var(--pixel); color: #fff; }
 summary::-webkit-details-marker { display: none; }
@@ -201,7 +192,7 @@ details[open] summary::after { transform: rotate(45deg); }
 summary:hover { color: var(--gold); }
 details p { padding-bottom: 8px; }
 details b { color: #fff; }
-footer { margin-top: 120px; padding: 36px 0 44px; border-top: 4px solid #000; background: var(--night); color: var(--deep-muted); font-size: .95rem; }
+footer { margin-top: 120px; padding: 36px 0 44px; border-top: 1px solid var(--line-dim); background: #000; color: var(--deep-muted); font-size: .95rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
 footer p { margin: 0; max-width: 70ch; }
 footer a { color: #fff; }
@@ -209,20 +200,17 @@ footer a { color: #fff; }
 /* --- Medidor de profundidad --- */
 /* En pantallas anchas flota al costado; si no hay lugar, se acomoda en el encabezado. */
 .depth { display: flex; align-items: center; gap: 8px; pointer-events: none; font-family: var(--pixel); color: #fff; }
-.depth .y { font-size: 1.05rem; font-weight: 700; background: #1b1d21; padding: 6px 9px 7px; border: 3px solid #000; min-width: 4.6em; text-align: center; }
+.depth .y { font-size: 1.05rem; font-weight: 700; background: var(--panel); padding: 6px 9px 7px; border: 2px solid var(--neon); box-shadow: 0 0 14px rgb(0 183 255 / .35); min-width: 4.6em; text-align: center; }
 .depth .name { font-size: .9rem; color: var(--deep-muted); }
 @media (min-width: 1321px) {
   .depth { position: fixed; right: 18px; top: 50%; z-index: 15; transform: translateY(-50%);
     flex-direction: column; align-items: flex-end; gap: 6px; text-shadow: 0 2px 0 rgb(0 0 0 / .6); }
-  .depth .y { font-size: 1.5rem; background: rgb(12 13 16 / .78); }
-  .depth .name { color: #fff; background: rgb(12 13 16 / .6); padding: 4px 8px; }
+  .depth .y { font-size: 1.5rem; background: rgb(3 7 11 / .88); }
+  .depth .name { color: var(--neon-pale); background: rgb(3 7 11 / .75); padding: 4px 8px; }
 }
 
 /* --- Movimiento --- */
 @media (prefers-reduced-motion: no-preference) {
-  .cloud { animation: drift 70s linear infinite; }
-  .c2 { animation-duration: 95s; animation-delay: -30s; }
-  .c3 { animation-duration: 120s; animation-delay: -60s; }
   .hero-copy > * { animation: rise .7s var(--ease-out) both; }
   .hero-copy > :nth-child(2) { animation-delay: .07s; }
   .hero-copy > :nth-child(3) { animation-delay: .14s; }
@@ -230,7 +218,6 @@ footer a { color: #fff; }
   .js .place { opacity: 0; transform: translateY(-28px); transition: opacity .5s ease, transform .6s cubic-bezier(.34, 1.4, .64, 1); }
   .js .place.seen { opacity: 1; transform: none; }
 }
-@keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
 @media (max-width: 960px) {
@@ -248,10 +235,10 @@ footer a { color: #fff; }
   .ores li, .ores li:nth-child(even), .ores li:nth-child(4n+3) { transform: none; padding-left: 0; grid-template-columns: 64px 1fr; gap: 20px; }
   .ores svg { width: 64px; height: 64px; }
   .download { margin-top: 140px; }
+  .hotbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; overflow: visible; }
+  .hotbar li { text-align: center; font-size: .95rem; }
   header .wrap { gap: 12px; }
   .brand { font-size: 1.2rem; gap: 10px; }
-  .c3 { display: none; }
-  .sun { width: 44px; height: 44px; top: 18px; right: 18px; }
   .depth .name { display: none; }
   .hint { font-size: .85rem; }
   .block-btn { font-size: 1.15rem; }
@@ -261,9 +248,9 @@ footer a { color: #fff; }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ore" viewBox="0 0 8 8" shape-rendering="crispEdges">
-    <rect width="8" height="8" fill="#7b7f84"/>
-    <rect x="0" y="0" width="3" height="1" fill="#8d9196"/><rect x="5" y="2" width="3" height="1" fill="#6b6f74"/>
-    <rect x="0" y="6" width="2" height="2" fill="#6b6f74"/><rect x="6" y="7" width="2" height="1" fill="#8d9196"/>
+    <rect width="8" height="8" fill="#0a1a24"/>
+    <rect x="0" y="0" width="3" height="1" fill="#0f2532"/><rect x="5" y="2" width="3" height="1" fill="#071219"/>
+    <rect x="0" y="6" width="2" height="2" fill="#071219"/><rect x="6" y="7" width="2" height="1" fill="#0f2532"/>
     <g fill="currentColor"><rect x="1" y="1" width="2" height="2"/><rect x="5" y="3" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/>
       <rect x="2" y="5" width="1" height="2"/><rect x="6" y="6" width="1" height="1"/></g>
     <g fill="#fff" fill-opacity=".55"><rect x="1" y="1" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/></g>
@@ -289,10 +276,6 @@ footer a { color: #fff; }
 
 <main>
   <section class="sky" data-layer="layer_sky" data-y="96,64">
-    <div class="sun" aria-hidden="true"></div>
-    <div class="cloud c1" aria-hidden="true"></div>
-    <div class="cloud c2" aria-hidden="true"></div>
-    <div class="cloud c3" aria-hidden="true"></div>
     <div class="wrap hero">
       <div class="hero-copy">
         <h1 data-i18n-html="hero_title">Tu Minecraft, <em>armado bloque a bloque.</em></h1>
@@ -377,7 +360,7 @@ footer a { color: #fff; }
         <li><svg style="color:var(--emerald)" aria-hidden="true"><use href="#ore"/></svg><div><b data-i18n="x3_title">Servidores recomendados</b><span data-i18n="x3_text">Servidores no premium filtrados por tu versión, con modalidades y cantidad de gente.</span></div></li>
         <li><svg style="color:var(--gold)" aria-hidden="true"><use href="#ore"/></svg><div><b data-i18n="x4_title">Accesos directos por instancia</b><span data-i18n="x4_text">Un ícono en el escritorio que abre directo tu instancia favorita.</span></div></li>
         <li><svg style="color:var(--lapis)" aria-hidden="true"><use href="#ore"/></svg><div><b data-i18n="x5_title">Galería de capturas</b><span data-i18n="x5_text">Todas tus capturas de pantalla del juego, juntas y ordenadas.</span></div></li>
-        <li><svg style="color:#f0f0f0" aria-hidden="true"><use href="#ore"/></svg><div><b data-i18n="x6_title">Tiempo jugado</b><span data-i18n="x6_text">Cada instancia lleva la cuenta de cuántas horas le dedicaste.</span></div></li>
+        <li><svg style="color:var(--neon-pale)" aria-hidden="true"><use href="#ore"/></svg><div><b data-i18n="x6_title">Tiempo jugado</b><span data-i18n="x6_text">Cada instancia lleva la cuenta de cuántas horas le dedicaste.</span></div></li>
       </ul>
 
       <div class="download">
@@ -554,12 +537,12 @@ if (!calm) setInterval(() => { slots[slot].classList.remove("on"); slot = (slot 
 
   // Texturas de 8x8 hechas por código.
   const P = {
-    grass: ["#5da83a", "#6bb945", "#4f9631", "#79c752"],
-    dirt: ["#7a4e2d", "#6b4226", "#8a5a35", "#5e3a21"],
-    stone: ["#8a8e93", "#7b7f84", "#9a9ea3", "#6f7378"],
-    bark: ["#6b4a2b", "#5a3d22", "#7d5833"],
-    ring: ["#b08a55", "#957040"],
-    leaf: ["#3f8f2c", "#357a25", "#4ea338", "#2b651d"],
+    grass: ["#06283a", "#073049", "#052233", "#08364f"],
+    dirt: ["#04141e", "#031019", "#051823", "#020c13"],
+    stone: ["#030c13", "#040f18", "#02090f", "#05121c"],
+    bark: ["#06202d", "#041822", "#082838"],
+    ring: ["#0b3a52", "#082c3e"],
+    leaf: ["#05304a", "#04273c", "#063a58", "#03203a"],
   };
   function texture(paint) {
     const c = document.createElement("canvas"); c.width = c.height = 8;
@@ -588,11 +571,11 @@ if (!calm) setInterval(() => { slots[slot].classList.remove("on"); slot = (slot 
        texture((x, y) => y < 2 || (y === 2 && rand() < .5) ? pick(P.grass) : pick(P.dirt)), P.grass.concat(P.dirt));
   kind("dirt", dirtTex, dirtTex, P.dirt);
   kind("stone", stoneTex, stoneTex, P.stone);
-  const oreColors = { diamond: "#5ee6dc", gold: "#f5c842", redstone: "#e5483d", lapis: "#3a64d8", emerald: "#33d17a" };
+  const oreColors = { diamond: "#5cd2ff", gold: "#00b7ff", redstone: "#7aa8ff", lapis: "#2f6bff", emerald: "#00e0d0" };
   for (const [name, color] of Object.entries(oreColors)) { const t = ore(color); kind(name, t, t, P.stone.concat([color, color])); }
   kind("log", texture((x, y) => (x === 0 || x === 7 || y === 0 || y === 7) ? pick(P.bark) : ((Math.max(Math.abs(x - 3.5), Math.abs(y - 3.5)) | 0) % 2 ? P.ring[0] : P.ring[1])),
        texture((x) => x % 3 === 0 ? P.bark[1] : pick(P.bark)), P.bark);
-  kind("leaf", texture(() => rand() < .12 ? "#1f4d15" : pick(P.leaf)), texture(() => rand() < .12 ? "#1f4d15" : pick(P.leaf)), P.leaf);
+  kind("leaf", texture(() => rand() < .12 ? "#021520" : pick(P.leaf)), texture(() => rand() < .12 ? "#021520" : pick(P.leaf)), P.leaf);
 
   // La isla: un disco de pasto arriba y un cono de piedra con minerales abajo.
   const radius = { 2: 3.9, 1: 3.7, 0: 3.3, "-1": 2.8, "-2": 2.0, "-3": 1.1 };
@@ -654,7 +637,7 @@ if (!calm) setInterval(() => { slots[slot].classList.remove("on"); slot = (slot 
     ctx.imageSmoothingEnabled = false;
     const bob = calm ? 0 : Math.sin(t / 1300) * W * .08;
     // Sombra de la isla en el cielo
-    ctx.fillStyle = "rgba(13,35,56,.10)";
+    ctx.fillStyle = "rgba(0,183,255,.10)";
     ctx.beginPath(); ctx.ellipse(cssW / 2 * dpr, (cssH * .94) * dpr, cssW * .26 * dpr * (1 - bob / W), W * .35 * dpr, 0, 0, Math.PI * 2); ctx.fill();
     let busy = !calm;
     for (const b of blocks) {
@@ -667,16 +650,27 @@ if (!calm) setInterval(() => { slots[slot].classList.remove("on"); slot = (slot 
       py += bob - (1 - e) * W * 3;
       ctx.globalAlpha = Math.min(1, k * 2.5);
       const kd = kinds[b.k], h = W / 2;
-      if (!solid(b.x, b.y, b.z + 1)) face(kd.top, px, py, W / 2, W / 4, -W / 2, W / 4);
-      if (!solid(b.x, b.y + 1, b.z)) face(kd.left, px - W / 2, py + W / 4, W / 2, W / 4, 0, h);
-      if (!solid(b.x + 1, b.y, b.z)) face(kd.right, px, py + W / 2, W / 2, -W / 4, 0, h);
+      const showTop = !solid(b.x, b.y, b.z + 1), showLeft = !solid(b.x, b.y + 1, b.z), showRight = !solid(b.x + 1, b.y, b.z);
+      if (showTop) face(kd.top, px, py, W / 2, W / 4, -W / 2, W / 4);
+      if (showLeft) face(kd.left, px - W / 2, py + W / 4, W / 2, W / 4, 0, h);
+      if (showRight) face(kd.right, px, py + W / 2, W / 2, -W / 4, 0, h);
+      // Aristas de neón, con un halo ancho debajo de la línea fina.
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const edges = new Path2D();
+      const poly = pts => { edges.moveTo(pts[0][0], pts[0][1]); for (const [x, y] of pts.slice(1)) edges.lineTo(x, y); edges.closePath(); };
+      if (showTop) poly([[px, py], [px + W / 2, py + W / 4], [px, py + W / 2], [px - W / 2, py + W / 4]]);
+      if (showLeft) poly([[px - W / 2, py + W / 4], [px, py + W / 2], [px, py + W / 2 + h], [px - W / 2, py + W / 4 + h]]);
+      if (showRight) poly([[px, py + W / 2], [px + W / 2, py + W / 4], [px + W / 2, py + W / 4 + h], [px, py + W / 2 + h]]);
+      const ore = b.k in oreColors;
+      ctx.lineWidth = 4; ctx.strokeStyle = ore ? "rgba(92,210,255,.22)" : "rgba(0,183,255,.12)"; ctx.stroke(edges);
+      ctx.lineWidth = 1.1; ctx.strokeStyle = ore ? "rgba(201,240,255,.9)" : "rgba(0,183,255,.78)"; ctx.stroke(edges);
       b.px = px; b.py = py;
     }
     ctx.globalAlpha = 1;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (hover && hover.home) {
       const poly = hexagon(hover.px, hover.py);
-      ctx.lineWidth = 2; ctx.strokeStyle = "rgba(0,0,0,.85)";
+      ctx.lineWidth = 2.5; ctx.strokeStyle = "#e4f5ff";
       ctx.beginPath(); poly.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(hover.px - W / 2, hover.py + W / 4); ctx.lineTo(hover.px, hover.py + W / 2); ctx.lineTo(hover.px + W / 2, hover.py + W / 4);
       ctx.moveTo(hover.px, hover.py + W / 2); ctx.lineTo(hover.px, hover.py + W); ctx.stroke();
@@ -712,7 +706,7 @@ if (!calm) setInterval(() => { slots[slot].classList.remove("on"); slot = (slot 
     b.home = false; b.back = performance.now() + 4000 + rand() * 2000; hover = null;
     if (!calm) for (let i = 0; i < 16; i++) particles.push({
       x: b.px + (rand() - .5) * W * .6, y: b.py + W * .4 + (rand() - .5) * W * .4,
-      vx: (rand() - .5) * 5, vy: -rand() * 5 - 1, s: Math.max(3, W * .1), c: pick(kinds[b.k].colors), life: 700 + rand() * 300 });
+      vx: (rand() - .5) * 5, vy: -rand() * 5 - 1, s: Math.max(3, W * .1), c: pick(["#00b7ff", "#5cd2ff", "#c9f0ff"]), life: 700 + rand() * 300 });
     wake();
   });
   new ResizeObserver(() => { fit(); wake(); }).observe(canvas);

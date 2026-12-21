@@ -27,7 +27,7 @@ One installer with everything inside: no Python, no Java hunting. Instances with
 - Name "Argen Launcher"; icon at `img/icono.png`.
 - Site must stay bilingual Spanish (Rioplatense voseo) and English, with a language toggle.
 - Disclaimer: not an official Minecraft product, not associated with Mojang or Microsoft.
-- Visual style of the site is free (user said it need not match the launcher's black + neon blue).
+- Visual style: black + neon blue like the launcher, with the block-world layout (user's decision, 2026-12-21).
 
 ## Evidence on Hand
 Real screenshots in `img/`: instancias, crear, versiones, login, iconos, instalador (webp). No testimonials, download counts or reviews exist: do not invent them.
