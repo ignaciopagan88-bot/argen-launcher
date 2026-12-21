@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argen Launcher: launcher de Minecraft para Windows</title>
+<meta name="description" content="Launcher de Minecraft para Windows con instancias, mods de Modrinth, shaders, Fabric, Forge, NeoForge, Quilt, OptiFine y cuentas de Ely.by. Negro y neón.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Argen Launcher">
+<meta property="og:description" content="Launcher de Minecraft para Windows: instancias, mods, shaders y cuentas de Ely.by.">
+<meta property="og:image" content="img/instancias.webp">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("fonts/barlow-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("fonts/barlow-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("fonts/barlow-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("fonts/barlow-500-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("fonts/barlow-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("fonts/barlow-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("fonts/barlow-semi-condensed-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("fonts/barlow-semi-condensed-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --neon: #00b7ff;
+  --neon-soft: #5cd2ff;
+  --neon-pale: #c9f0ff;
+  --ink: #e4f5ff;
+  --muted: #9cc3d8;
+  --line: #0b5c80;
+  --line-dim: #0a2a3a;
+  --panel: #03070b;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --display: "Barlow Semi Condensed", "Bahnschrift", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0; color: var(--ink); background: #000;
+  font: 500 1.0625rem/1.6 "Barlow", "Bahnschrift", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* La grilla de bloques y el resplandor del fondo del launcher */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60vw 60vw at 8% 0%, rgb(0 183 255 / .16), transparent 70%),
+    radial-gradient(50vw 50vw at 100% 100%, rgb(0 183 255 / .09), transparent 70%),
+    linear-gradient(rgb(0 183 255 / .055) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgb(0 183 255 / .055) 1px, transparent 1px) 0 0 / 32px 32px,
+    #000;
+}
+::selection { background: var(--neon); color: #00141d; }
+a { color: var(--neon-soft); text-underline-offset: 3px; }
+a:hover { color: var(--neon-pale); }
+:focus-visible { outline: 2px solid var(--neon-pale); outline-offset: 3px; border-radius: 6px; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+/* --- Encabezado --- */
+header {
+  position: sticky; top: 0; z-index: 10; background: #000;
+  border-bottom: 1px solid var(--line-dim);
+}
+header .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none;
+  font: 700 1.35rem/1 var(--display); letter-spacing: .01em; }
+.brand img { width: 34px; height: 34px; }
+nav { display: flex; gap: 22px; margin-left: auto; }
+nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+nav a:hover { color: #fff; }
+.lang {
+  font: inherit; font-weight: 700; font-size: .9rem; color: var(--ink); cursor: pointer;
+  background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.lang:hover { border-color: var(--neon); background: #06202d; }
+
+/* --- Botones --- */
+.button {
+  display: inline-flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer;
+  font: 700 1.15rem/1 "Barlow", sans-serif; color: #00141d; padding: 17px 28px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--neon-soft), var(--neon));
+  border: 2px solid var(--neon);
+  box-shadow: 0 6px 24px rgb(0 183 255 / .35);
+  transition: box-shadow .2s ease, background-color .2s ease, transform .12s var(--ease-out);
+}
+.button:hover { color: #00141d; box-shadow: 0 8px 40px rgb(0 183 255 / .6);
+  background: linear-gradient(135deg, var(--neon-pale), var(--neon-soft)); }
+.button:active { transform: scale(.97); }
+.button svg { width: 22px; height: 22px; flex: none; }
+.ghost {
+  display: inline-flex; align-items: center; padding: 15px 22px; border-radius: 10px;
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 700;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.ghost:hover { border-color: var(--neon); background: #06202d; color: #fff; }
+.meta { color: var(--muted); font-size: .95rem; }
+
+/* --- Portada --- */
+.hero { padding: 88px 0 72px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px;
+  align-items: center; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; color: #fff; text-wrap: balance;
+  letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.8rem, 6.2vw, 5rem); line-height: .98; margin: 0 0 22px; }
+h1 em { font-style: normal; color: var(--neon); }
+.lead { font-size: 1.25rem; color: var(--muted); margin: 0 0 34px; max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.hero .meta { margin-top: 16px; }
+.shot {
+  border-radius: 14px; overflow: hidden; background: var(--panel);
+  border: 1px solid var(--neon);
+  box-shadow: 0 0 0 1px rgb(0 183 255 / .15), 0 24px 80px rgb(0 183 255 / .18),
+              0 12px 40px rgb(0 0 0 / .8);
+}
+.hero .shot { transform-origin: 30% 50%; }
+
+/* --- Funciones --- */
+section { padding: 72px 0; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; margin: 0 0 14px; }
+.section-lead { color: var(--muted); font-size: 1.15rem; max-width: 56ch; margin: 0 0 56px; }
+.feature { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px;
+  align-items: center; margin-bottom: 104px; }
+.feature:nth-of-type(even) .shot { order: 2; }
+.feature h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; margin: 0 0 14px; }
+.feature p { color: var(--muted); margin: 0 0 16px; max-width: 48ch; }
+.feature.narrow { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+.feature.narrow .shot { justify-self: center; max-width: min(380px, 100%); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.tags li { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: .92rem;
+  color: var(--ink); }
+
+/* Lo demás, como lista, sin tarjetas */
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px;
+  border-top: 1px solid var(--line-dim); padding: 0; margin: 0; list-style: none; }
+.extras li { padding: 20px 0; border-bottom: 1px solid var(--line-dim); }
+.extras b { display: block; color: #fff; font-weight: 700; margin-bottom: 4px; }
+.extras span { color: var(--muted); }
+
+/* --- Descarga --- */
+.download { text-align: center; }
+.download .panel {
+  border: 1px solid var(--neon); border-radius: 18px; padding: 64px 28px 56px;
+  background: radial-gradient(80% 120% at 50% 0%, rgb(0 183 255 / .14), transparent 70%), var(--panel);
+}
+.download img.logo { width: 96px; height: 96px; margin: 0 auto 22px; }
+.download h2 { margin-bottom: 10px; }
+.download .meta { margin: 18px 0 0; }
+.steps { text-align: left; max-width: 620px; margin: 48px auto 0; padding: 0; counter-reset: step;
+  list-style: none; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px;
+  padding: 10px 0; color: var(--muted); }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 28px;
+  height: 28px; border-radius: 50%; border: 1px solid var(--neon); color: #fff; font-weight: 700;
+  font-size: .9rem; }
+.steps b { color: #fff; }
+
+/* --- Preguntas --- */
+.faq { max-width: 760px; }
+details { border-bottom: 1px solid var(--line-dim); }
+summary { cursor: pointer; padding: 20px 0; font-weight: 700; color: #fff; list-style: none;
+  display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--neon); font-size: 1.4rem; line-height: 1;
+  transition: transform .2s var(--ease-out); }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 22px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line-dim); padding: 36px 0 48px; color: var(--muted);
+  font-size: .92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+footer p { margin: 0; max-width: 70ch; }
+
+/* --- El momento animado: la captura principal entra y el resto aparece al llegar --- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .shot { animation: rise .9s var(--ease-out) .15s both; }
+  .hero h1, .hero .lead, .hero .actions { animation: fade .7s var(--ease-out) both; }
+  .hero .lead { animation-delay: .06s; }
+  .hero .actions { animation-delay: .12s; }
+  .js .reveal { opacity: 0; transform: translateY(18px);
+    transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+  .js .reveal.seen { opacity: 1; transform: none; }
+}
+@keyframes rise { from { opacity: 0; transform: perspective(1400px) rotateY(-8deg) translateY(24px) scale(.97); } }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 56px; }
+  .hero .wrap, .feature, .feature.narrow { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .feature:nth-of-type(even) .shot { order: 0; }
+  .feature { margin-bottom: 72px; }
+  .extras { grid-template-columns: 1fr; }
+  nav { display: none; }
+  .lang { margin-left: auto; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icono.png" alt="" width="34" height="34">Argen Launcher</a>
+    <nav>
+      <a href="#funciones" data-i18n="nav_features">Funciones</a>
+      <a href="#descargar" data-i18n="nav_download">Descargar</a>
+      <a href="#preguntas" data-i18n="nav_faq">Preguntas</a>
+    </nav>
+    <button class="lang" type="button" aria-label="English" data-i18n-label="switch_label">EN</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 data-i18n-html="hero_title">Tu Minecraft, <em>armado a tu manera.</em></h1>
+        <p class="lead" data-i18n="hero_lead">Un launcher para Windows con instancias, mods, shaders y modpacks en un solo lugar. Entrás con una cuenta local o de Ely.by y jugás.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/ignaciopagan88-bot/argen-launcher/releases/latest/download/ArgenLauncher-Instalador.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            <span data-i18n="download_button">Descargar para Windows</span>
+          </a>
+          <a class="ghost" href="#funciones" data-i18n="see_features">Ver qué trae</a>
+        </div>
+        <p class="meta" data-i18n="download_meta">Gratis · Windows 10 y 11 · v1.6.0 · 87 MB</p>
+      </div>
+      <img class="shot" src="img/instancias.webp" width="1280" height="780"
+           alt="La pantalla de instancias de Argen Launcher, con cinco instancias y sus iconos" data-i18n-alt="alt_instances">
+    </div>
+  </section>
+
+  <section id="funciones">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="features_title">Todo lo que necesitás para jugar</h2>
+      <p class="section-lead reveal" data-i18n="features_lead">Sin instalar Python, sin buscar Java, sin carpetas raras. El launcher descarga lo que haga falta cuando lo necesitás.</p>
+
+      <article class="feature reveal">
+        <img class="shot" src="img/crear.webp" width="1280" height="780" loading="lazy"
+             alt="Crear una instancia: elegir el loader y la versión de Minecraft" data-i18n-alt="alt_create">
+        <div>
+          <h3 data-i18n="f1_title">Cualquier versión, con el loader que quieras</h3>
+          <p data-i18n="f1_text">Cada instancia es un Minecraft aparte, con sus mods y sus mundos. Elegí la versión, desde las alphas hasta la última, y el loader.</p>
+          <ul class="tags"><li>Vanilla</li><li>Fabric</li><li>Forge</li><li>NeoForge</li><li>Quilt</li><li>OptiFine</li></ul>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <img class="shot" src="img/versiones.webp" width="1280" height="780" loading="lazy"
+             alt="La pantalla de versiones, con un cubo de bloques neón que se arma al descargar" data-i18n-alt="alt_versions">
+        <div>
+          <h3 data-i18n="f2_title">Mods, shaders y modpacks de Modrinth</h3>
+          <p data-i18n="f2_text">Buscá y agregá mods, resource packs y shaders sin salir del launcher. Con un botón actualizás todo, y si algo se rompe, lo deshacés. Iris u Oculus se agregan solos cuando ponés shaders.</p>
+          <p data-i18n="f2_more">También podés importar y compartir modpacks en formato .mrpack.</p>
+        </div>
+      </article>
+
+      <article class="feature narrow reveal">
+        <img class="shot" src="img/login.webp" width="500" height="740" loading="lazy"
+             alt="Inicio de sesión con la lista de cuentas de Ely.by guardadas" data-i18n-alt="alt_login">
+        <div>
+          <h3 data-i18n="f3_title">Cuenta local o Ely.by, con tu skin</h3>
+          <p data-i18n="f3_text">Entrá solo con un nombre o con tu cuenta de Ely.by. Con Ely.by tu skin se ve dentro del juego, y las cuentas quedan guardadas en una lista para cambiar con un clic.</p>
+          <p data-i18n="f3_more">Las contraseñas no se guardan nunca. La sesión queda cifrada con el cifrado de Windows.</p>
+        </div>
+      </article>
+
+      <article class="feature narrow reveal">
+        <img class="shot" src="img/iconos.webp" width="401" height="584" loading="lazy"
+             alt="Elegir el icono de una instancia entre 20 iconos o una imagen propia" data-i18n-alt="alt_icons">
+        <div>
+          <h3 data-i18n="f4_title">Hacelo tuyo</h3>
+          <p data-i18n="f4_text">Ponele a cada instancia uno de los 20 iconos que trae, o una imagen tuya. Elegí entre 6 colores neón para toda la interfaz y usá el launcher en 12 idiomas.</p>
+        </div>
+      </article>
+
+      <ul class="extras reveal">
+        <li><b data-i18n="x1_title">Copias de tus mundos</b><span data-i18n="x1_text">Guardá copias antes de jugar y volvé a una anterior si algo sale mal.</span></li>
+        <li><b data-i18n="x2_title">Te dice por qué se cerró</b><span data-i18n="x2_text">Si el juego se cierra, el launcher explica la causa y ofrece el arreglo en un botón.</span></li>
+        <li><b data-i18n="x3_title">Servidores recomendados</b><span data-i18n="x3_text">Servidores no premium filtrados por tu versión, con modalidades y cantidad de gente.</span></li>
+        <li><b data-i18n="x4_title">Accesos directos por instancia</b><span data-i18n="x4_text">Un ícono en el escritorio que abre directo tu instancia favorita.</span></li>
+        <li><b data-i18n="x5_title">Galería de capturas</b><span data-i18n="x5_text">Todas tus capturas de pantalla del juego, juntas y ordenadas.</span></li>
+        <li><b data-i18n="x6_title">Tiempo jugado</b><span data-i18n="x6_text">Cada instancia lleva la cuenta de cuántas horas le dedicaste.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="descargar" class="download">
+    <div class="wrap">
+      <div class="panel reveal">
+        <img class="logo" src="img/icono.png" alt="" width="96" height="96">
+        <h2 data-i18n="dl_title">Descargá Argen Launcher</h2>
+        <p class="section-lead" style="margin: 0 auto 32px" data-i18n="dl_lead">Un solo instalador con todo adentro. Elegís dónde instalarlo y listo.</p>
+        <a class="button" href="https://github.com/ignaciopagan88-bot/argen-launcher/releases/latest/download/ArgenLauncher-Instalador.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          <span data-i18n="download_button">Descargar para Windows</span>
+        </a>
+        <p class="meta"><span data-i18n="download_meta">Gratis · Windows 10 y 11 · v1.6.0 · 87 MB</span> · <a href="https://github.com/ignaciopagan88-bot/argen-launcher/releases" data-i18n="all_versions">Todas las versiones</a></p>
+        <ol class="steps">
+          <li><span data-i18n-html="step1">Abrí <b>ArgenLauncher-Instalador.exe</b>.</span></li>
+          <li><span data-i18n-html="step2">Si Windows muestra <b>“Windows protegió tu PC”</b>, tocá <b>Más información</b> y después <b>Ejecutar de todos modos</b>. Aparece porque el instalador todavía no tiene firma digital.</span></li>
+          <li><span data-i18n-html="step3">Elegí la carpeta, marcá los accesos directos que quieras y tocá <b>Instalar</b>.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap faq">
+      <h2 class="reveal" data-i18n="faq_title">Preguntas</h2>
+      <details>
+        <summary data-i18n="q1">¿Cuánto cuesta?</summary>
+        <p data-i18n="a1">Nada. Argen Launcher es gratis.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">¿Tengo que instalar Java?</summary>
+        <p data-i18n="a2">No. Cada versión de Minecraft se descarga con el Java que necesita, la primera vez que la abrís.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">¿Dónde quedan mis mundos?</summary>
+        <p data-i18n-html="a3">En <b>%APPDATA%\.argenlauncher</b>. Si desinstalás el launcher, se conservan salvo que marques borrarlos.</p>
+      </details>
+      <details>
+        <summary data-i18n="q4">¿Funciona en Mac o Linux?</summary>
+        <p data-i18n="a4">Por ahora solo en Windows 10 y 11 de 64 bits.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="disclaimer">Argen Launcher no es un producto oficial de Minecraft y no está asociado con Mojang ni Microsoft. Si te gusta el juego, apoyá a quienes lo hacen comprándolo.</p>
+    <a href="https://github.com/ignaciopagan88-bot/argen-launcher">GitHub</a>
+  </div>
+</footer>
+
+<script>
+const EN = {
+  nav_features: "Features", nav_download: "Download", nav_faq: "FAQ",
+  switch_label: "Español",
+  hero_title: "Your Minecraft, <em>set up your way.</em>",
+  hero_lead: "A Windows launcher with instances, mods, shaders and modpacks in one place. Sign in with a local or Ely.by account and play.",
+  download_button: "Download for Windows", see_features: "See what's inside",
+  download_meta: "Free · Windows 10 and 11 · v1.6.0 · 87 MB",
+  alt_instances: "Argen Launcher's instances screen, with five instances and their icons",
+  features_title: "Everything you need to play",
+  features_lead: "No Python to install, no Java to hunt down, no weird folders. The launcher downloads what it needs when you need it.",
+  alt_create: "Creating an instance: choosing the loader and Minecraft version",
+  f1_title: "Any version, with the loader you want",
+  f1_text: "Each instance is a separate Minecraft, with its own mods and worlds. Pick the version, from the alphas to the latest, and the loader.",
+  alt_versions: "The versions screen, with a neon block cube that builds as it downloads",
+  f2_title: "Mods, shaders and modpacks from Modrinth",
+  f2_text: "Find and add mods, resource packs and shaders without leaving the launcher. Update everything with one button, and undo it if something breaks. Iris or Oculus are added for you when you add shaders.",
+  f2_more: "You can also import and share modpacks as .mrpack files.",
+  alt_login: "Sign-in with the list of saved Ely.by accounts",
+  f3_title: "Local or Ely.by account, with your skin",
+  f3_text: "Sign in with just a name or with your Ely.by account. With Ely.by your skin shows up in game, and accounts are saved in a list so you can switch with one click.",
+  f3_more: "Passwords are never stored. Your session is encrypted with Windows encryption.",
+  alt_icons: "Choosing an instance icon from 20 icons or your own image",
+  f4_title: "Make it yours",
+  f4_text: "Give each instance one of the 20 built-in icons, or your own image. Pick from 6 neon colors for the whole interface and use the launcher in 12 languages.",
+  x1_title: "Backups of your worlds", x1_text: "Save copies before you play and go back to an earlier one if something goes wrong.",
+  x2_title: "It tells you why it closed", x2_text: "If the game crashes, the launcher explains the cause and offers the fix in one button.",
+  x3_title: "Recommended servers", x3_text: "Non-premium servers filtered by your version, with game modes and player counts.",
+  x4_title: "Shortcuts per instance", x4_text: "A desktop icon that opens your favorite instance straight away.",
+  x5_title: "Screenshot gallery", x5_text: "All your in-game screenshots, together and in order.",
+  x6_title: "Time played", x6_text: "Each instance keeps track of how many hours you've put into it.",
+  dl_title: "Download Argen Launcher",
+  dl_lead: "One installer with everything inside. Choose where to install it and you're done.",
+  all_versions: "All versions",
+  step1: "Open <b>ArgenLauncher-Instalador.exe</b>.",
+  step2: "If Windows shows <b>“Windows protected your PC”</b>, click <b>More info</b> and then <b>Run anyway</b>. It appears because the installer isn't digitally signed yet.",
+  step3: "Choose the folder, tick the shortcuts you want and click <b>Install</b>.",
+  faq_title: "Questions",
+  q1: "How much does it cost?", a1: "Nothing. Argen Launcher is free.",
+  q2: "Do I need to install Java?", a2: "No. Each Minecraft version downloads with the Java it needs the first time you open it.",
+  q3: "Where are my worlds kept?", a3: "In <b>%APPDATA%\\.argenlauncher</b>. If you uninstall the launcher they're kept unless you choose to delete them.",
+  q4: "Does it work on Mac or Linux?", a4: "For now only on 64-bit Windows 10 and 11.",
+  disclaimer: "Argen Launcher is not an official Minecraft product and is not associated with Mojang or Microsoft. If you enjoy the game, support its makers by buying it."
+};
+const ES = {};
+const nodes = document.querySelectorAll("[data-i18n], [data-i18n-html], [data-i18n-alt], [data-i18n-label]");
+nodes.forEach(node => {  // el HTML ya está en español: se guarda para poder volver
+  const key = node.dataset.i18n || node.dataset.i18nHtml || node.dataset.i18nAlt || node.dataset.i18nLabel;
+  if (node.dataset.i18nAlt) ES[key] = node.alt;
+  else if (node.dataset.i18nLabel) ES[key] = node.getAttribute("aria-label");
+  else if (node.dataset.i18nHtml) ES[key] = node.innerHTML;
+  else ES[key] = node.textContent;
+});
+ES.switch_label = "English";
+const button = document.querySelector(".lang");
+function show(language) {
+  const texts = language === "en" ? EN : ES;
+  document.documentElement.lang = language;
+  nodes.forEach(node => {
+    if (node.dataset.i18nAlt) node.alt = texts[node.dataset.i18nAlt];
+    else if (node.dataset.i18nHtml) node.innerHTML = texts[node.dataset.i18nHtml];
+    else if (node.dataset.i18n) node.textContent = texts[node.dataset.i18n];
+  });
+  button.textContent = language === "en" ? "ES" : "EN";
+  button.setAttribute("aria-label", texts.switch_label);
+  document.title = language === "en" ? "Argen Launcher: a Minecraft launcher for Windows"
+                                      : "Argen Launcher: launcher de Minecraft para Windows";
+  localStorage.setItem("idioma", language);
+}
+button.addEventListener("click", () => show(document.documentElement.lang === "en" ? "es" : "en"));
+const saved = localStorage.getItem("idioma");
+show(saved || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en"));
+
+// Las secciones aparecen al llegar a ellas, una sola vez.
+const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) { entry.target.classList.add("seen"); watcher.unobserve(entry.target); }
+}), { rootMargin: "0px 0px -10% 0px" });
+document.querySelectorAll(".reveal").forEach(node => watcher.observe(node));
+</script>
+</body>
+</html>
