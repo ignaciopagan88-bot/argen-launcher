@@ -137,6 +137,8 @@ nav a:hover { color: #fff; border-color: var(--neon); }
 .frame { background: var(--panel); padding: 6px; border: 2px solid var(--neon);
   box-shadow: 0 0 0 1px rgb(0 183 255 / .15), 0 24px 80px rgb(0 183 255 / .16), 0 12px 40px rgb(0 0 0 / .8); }
 .frame img { image-rendering: auto; }
+.clip { width: 100%; max-width: 372px; justify-self: center; }
+.clip video { display: block; width: 100%; height: auto; background: #000; }
 figure { margin: 0; }
 figcaption { margin-top: 14px; font-size: .98rem; }
 .dirt figcaption { color: var(--dirt-muted); }
@@ -275,6 +277,7 @@ footer a { color: #fff; }
     <a class="brand" href="#"><img src="img/icono.png" alt="" width="34" height="34">Argen Launcher</a>
     <nav>
       <a href="#funciones" data-i18n="nav_features">Funciones</a>
+      <a href="#video" data-i18n="nav_video">Video</a>
       <a href="#descargar" data-i18n="nav_download">Descargar</a>
       <a href="#preguntas" data-i18n="nav_faq">Preguntas</a>
       <a href="https://argen-hosting.web.app/">Argen Hosting</a>
@@ -336,6 +339,16 @@ footer a { color: #fff; }
           <p class="lead-dirt" data-i18n="f2_text">Buscá y agregá mods, resource packs y shaders sin salir del launcher. Con un botón actualizás todo, y si algo se rompe, lo deshacés. Iris u Oculus se agregan solos cuando ponés shaders.</p>
           <p class="lead-dirt" data-i18n="f2_more">También podés importar y compartir modpacks en formato .mrpack.</p>
         </div>
+      </article>
+
+      <article id="video" class="feature">
+        <div>
+          <h3 id="video-title" data-i18n="video_title">Miralo en acción</h3>
+          <p class="lead-dirt" data-i18n="video_text">En 45 segundos y con música: instancias, loaders, mods de Modrinth, cuentas y colores.</p>
+        </div>
+        <!-- El video va en GitHub Pages (rama gh-pages de argen-launcher): el cupo gratis de Firebase no alcanza. -->
+        <div class="frame clip place"><video src="https://ignaciopagan88-bot.github.io/argen-launcher/argen-launcher.mp4" poster="img/video.webp" width="720" height="1280"
+          controls playsinline preload="none" aria-labelledby="video-title"></video></div>
       </article>
     </div>
   </section>
@@ -443,6 +456,9 @@ const EN = {
   f2_title: "Mods, shaders and modpacks from Modrinth",
   f2_text: "Find and add mods, resource packs and shaders without leaving the launcher. Update everything with one button, and undo it if something breaks. Iris or Oculus are added for you when you add shaders.",
   f2_more: "You can also import and share modpacks as .mrpack files.",
+  nav_video: "Video",
+  video_title: "See it in action",
+  video_text: "Forty-five seconds, with music: instances, loaders, Modrinth mods, accounts and colors. The video is in Spanish.",
   stone_title: "Your account, your skin, your style",
   alt_login: "Sign-in with the list of saved Ely.by accounts",
   f3_title: "Local or Ely.by account, with your skin",
