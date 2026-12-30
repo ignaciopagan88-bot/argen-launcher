@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualizaciones de Argen Launcher</title>
+<meta name="description" content="Qué trae cada versión de Argen Launcher: mandos de Xbox y PlayStation, versiones para Linux y macOS, y más.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Actualizaciones de Argen Launcher">
+<meta property="og:description" content="Qué trae cada versión del launcher.">
+<meta property="og:image" content="https://argen-launcher.web.app/img/mando.webp">
+<meta property="og:url" content="https://argen-launcher.web.app/actualizaciones.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Argen Launcher">
+<link rel="canonical" href="https://argen-launcher.web.app/actualizaciones.html">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 12 12" shape-rendering="crispEdges">
+    <g fill="currentColor"><rect x="5" y="1" width="2" height="6"/><rect x="3" y="5" width="6" height="2"/><rect x="4" y="7" width="4" height="1"/>
+      <rect x="5" y="8" width="2" height="1"/><rect x="1" y="10" width="10" height="2"/></g>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icono.png" alt="" width="34" height="34">Argen Launcher</a>
+    <nav>
+      <a href="./#funciones" data-en="Features">Funciones</a>
+      <a class="updates" href="actualizaciones.html" aria-current="page" data-en="Updates">Actualizaciones</a>
+      <a href="./#video">Video</a>
+      <a href="./#descargar" data-en="Download">Descargar</a>
+      <a href="./#preguntas" data-en="FAQ">Preguntas</a>
+      <a href="https://argen-hosting.web.app/">Argen Hosting</a>
+    </nav>
+    <div class="systems">
+      <a href="./#macos">macOS</a>
+      <a href="./#linux">Linux</a>
+    </div>
+    <button class="lang" type="button" aria-label="English">EN</button>
+  </div>
+</header>
+
+<main class="log">
+  <div class="wrap">
+    <h1 data-en="Updates">Actualizaciones</h1>
+    <p class="lead" data-en="What's new in the launcher. Click a news item to read all of it.">Lo nuevo del launcher. Tocá una noticia para leerla completa.</p>
+
+    <!-- Una noticia por versión, la más nueva arriba. El id sirve para enlazarla y abrirla sola. -->
+    <details class="news" id="mandos">
+      <summary>
+        <div>
+          <p class="when"><span class="tag">v1.8.0</span><time datetime="2026-12-30" data-en="December 30, 2026">30 de diciembre de 2026</time><span>Windows</span></p>
+          <h2 data-en="Play Minecraft with a controller">Jugá Minecraft con mando</h2>
+        </div>
+      </summary>
+      <div class="body">
+        <p data-en="Connect an Xbox or PlayStation controller and play. There is a new <b>Controller</b> section, and it works even in versions that have no controller mods.">Conectá un mando de Xbox o de PlayStation y jugá. Hay una sección nueva, <b>Mando</b>, y anda incluso en versiones que no tienen mods de mandos.</p>
+        <div class="frame"><img src="img/mando.webp" width="1280" height="780" loading="lazy" alt="La sección Mando, con un mando de PlayStation 5 en pantalla y la lista de controles"></div>
+        <h3 data-en="It recognizes your controller">Reconoce tu mando</h3>
+        <p data-en="Connect it by USB or Bluetooth and its drawing appears: Xbox, PS2, PS3, PS4 or PS5. It moves with yours: triggers fill up as you press them, sticks tilt and buttons light up. If you connect two, a selector at the top lets you choose which one to use.">Lo conectás por USB o Bluetooth y aparece su dibujo: Xbox, PS2, PS3, PS4 o PS5. Se mueve igual que el tuyo: los gatillos se llenan según cuánto los apretás, los sticks se inclinan y los botones se encienden. Si conectás dos, un selector arriba te deja elegir cuál usar.</p>
+        <div class="frame"><img src="img/mandos.webp" width="1280" height="900" loading="lazy" alt="Los dibujos de los mandos de Xbox, PS5, PS4, PS3 y PS2"></div>
+        <h3 data-en="You choose what each button does">Vos elegís qué hace cada botón</h3>
+        <p data-en="Press a button and it is highlighted in the list so you can change it. You can also adjust the camera speed or invert it.">Apretás un botón y se marca en la lista para que lo cambies. También podés ajustar la velocidad de la cámara o invertirla.</p>
+        <h3 data-en="With or without mods">Con mods o sin mods</h3>
+        <ul data-en="<li>On Fabric, Quilt and NeoForge, from 1.20, the <b>Play with a controller</b> button installs Controlify.</li><li>On Vanilla, OptiFine, Forge and older versions, the launcher itself turns the controller into keyboard and mouse. Keep it open while you play; it can be minimized.</li>"><li>En Fabric, Quilt y NeoForge, desde la 1.20, el botón <b>Jugar con mando</b> instala Controlify.</li><li>En Vanilla, OptiFine, Forge y versiones anteriores, el propio launcher convierte el mando en teclado y mouse. Dejalo abierto mientras jugás; puede estar minimizado.</li></ul>
+        <h3 data-en="It updates itself">Se actualiza solo</h3>
+        <p data-en="From this version on, when a newer one comes out the launcher tells you as it opens. Click <b>Update</b>: it downloads, installs and opens again. If you'd rather wait, the button stays there for later.">Desde esta versión, cuando salga una más nueva el launcher te avisa al abrirlo. Tocás <b>Actualizar</b> y se descarga, se instala y se vuelve a abrir. Si preferís esperar, el botón queda para después.</p>
+        <h3 data-en="Good to know">Para tener en cuenta</h3>
+        <ul data-en="<li>This version is for Windows. Linux and macOS are still on 1.7.0.</li><li>A PS2 controller with an adapter may show up as another one: change it under <b>Drawing</b>.</li><li>You still need the keyboard to type in the chat.</li>"><li>Esta versión es para Windows. Linux y macOS siguen en la 1.7.0.</li><li>Un mando de PS2 con adaptador puede aparecer como otro: se cambia en <b>Dibujo</b>.</li><li>Para escribir en el chat sigue haciendo falta el teclado.</li></ul>
+        <p data-en="Already have an earlier version? This time you update by hand: close the launcher, download the new installer and install it in the same folder. Your instances and worlds are kept.">¿Ya tenés una versión anterior? Esta vez se actualiza a mano: cerrá el launcher, bajá el instalador nuevo e instalalo en la misma carpeta. Tus instancias y mundos se conservan.</p>
+        <div class="actions"><a class="block-btn" href="https://github.com/ignaciopagan88-bot/argen-launcher/releases/latest/download/ArgenLauncher-Instalador.exe"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-en="Download for Windows">Descargar para Windows</span></a></div>
+      </div>
+    </details>
+
+    <details class="news" id="linux-y-mac">
+      <summary>
+        <div>
+          <p class="when"><span class="tag">v1.7.0</span><time datetime="2026-12-29" data-en="December 29, 2026">29 de diciembre de 2026</time><span>Linux · macOS</span></p>
+          <h2 data-en="Argen Launcher comes to Linux and Mac">Argen Launcher llega a Linux y Mac</h2>
+        </div>
+      </summary>
+      <div class="body">
+        <p data-en="The launcher is no longer only for Windows. It has the same instances, mods, shaders and accounts.">El launcher ya no es solo para Windows. Trae las mismas instancias, mods, shaders y cuentas.</p>
+        <h3>Linux</h3>
+        <p data-en="It is a single <b>.AppImage</b> file: allow it to run once and open it with a double click. It works on 64-bit Intel or AMD computers with Ubuntu 22.04, Debian 12, Fedora 36 or newer.">Es un solo archivo <b>.AppImage</b>: le das permiso una vez y lo abrís con doble clic. Funciona en computadoras Intel o AMD de 64 bits con Ubuntu 22.04, Debian 12, Fedora 36 o más nuevos.</p>
+        <h3 data-en="Mac, as a test version">Mac, en versión de prueba</h3>
+        <p data-en="It is for Macs with an Apple chip (M1 or newer) and macOS 14 or newer. <b>It is not 100% functional yet and may fail:</b> it opens and installs Minecraft, but we have not yet been able to confirm that the game displays properly on a real Mac. There is no version for Intel Macs yet.">Es para Mac con chip Apple (M1 o más nuevo) y macOS 14 o más nuevo. <b>Todavía no es 100% funcional y puede fallar:</b> abre e instala Minecraft, pero todavía no pudimos confirmar que el juego se vea bien en una Mac real. Para Mac con Intel todavía no hay versión.</p>
+        <p data-en="Both have their file and step-by-step instructions in the Download section.">Las dos tienen su archivo y las instrucciones paso a paso en la sección Descargar.</p>
+        <div class="actions systems pick" style="margin-bottom:0"><a href="./#linux" data-en="Go to Linux">Ir a Linux</a><a href="./#macos" data-en="Go to macOS">Ir a macOS</a></div>
+      </div>
+    </details>
+  </div>
+  <footer>
+    <div class="wrap">
+      <p data-en="Argen Launcher is not an official Minecraft product and is not associated with Mojang or Microsoft.">Argen Launcher no es un producto oficial de Minecraft y no está asociado con Mojang ni Microsoft.</p>
+      <span><a href="https://argen-hosting.web.app/">Argen Hosting</a> · <a href="https://github.com/ignaciopagan88-bot/argen-launcher">GitHub</a></span>
+    </div>
+  </footer>
+</main>
+
+<script>
+// El HTML está en español y cada texto trae su inglés en data-en.
+const nodes = [...document.querySelectorAll("[data-en]")];
+nodes.forEach(node => { node.dataset.es = node.innerHTML; });
+const button = document.querySelector(".lang");
+function show(language) {
+  document.documentElement.lang = language;
+  nodes.forEach(node => { node.innerHTML = node.dataset[language]; });
+  button.textContent = language === "en" ? "ES" : "EN";
+  button.setAttribute("aria-label", language === "en" ? "Español" : "English");
+  document.title = language === "en" ? "Argen Launcher updates" : "Actualizaciones de Argen Launcher";
+  localStorage.setItem("idioma", language);
+}
+button.addEventListener("click", () => show(document.documentElement.lang === "en" ? "es" : "en"));
+show(localStorage.getItem("idioma") || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en"));
+
+// Un enlace directo a una noticia la abre.
+function reveal() {
+  const item = document.getElementById(location.hash.slice(1));
+  if (item && item.matches(".news")) { item.open = true; item.scrollIntoView(); }
+}
+addEventListener("hashchange", reveal);
+reveal();
+</script>
+</body>
+</html>

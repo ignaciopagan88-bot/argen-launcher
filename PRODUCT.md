@@ -17,7 +17,7 @@ One installer with everything inside: no Python, no Java hunting. Instances with
 
 ## Capabilities and Constraints
 - Download links must not change: `https://github.com/ignaciopagan88-bot/argen-launcher/releases/latest/download/ArgenLauncher-Instalador.exe`, `.../releases`, repo link.
-- Version and size are hand-written (currently v1.6.0 · 87 MB).
+- Version and size are hand-written (currently v1.8.0 · 90 MB).
 - Linux and Mac files live in release `v1.7.0` (fixed links, prerelease so `latest` stays the Windows one). All systems share one Download section with a selector (user's decision, 2026-12-29).
 - The Mac panel must keep its warning: not 100% functional, may fail. No Intel Mac build.
 - Installer is unsigned: SmartScreen "Windows protected your PC" step must stay explained.
