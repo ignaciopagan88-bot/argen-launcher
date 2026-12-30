@@ -1,6 +1,7 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", ".firebaserc", "README.md", "PRODUCT.md", "**/.*", ".impeccable/**", "**/node_modules/**"]
+    "ignore": ["firebase.json", ".firebaserc", "README.md", "PRODUCT.md", "**/.*", ".impeccable/**", "**/node_modules/**"],
+    "headers": [{ "source": "**/*.css", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
   }
 }
