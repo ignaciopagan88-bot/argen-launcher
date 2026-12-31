@@ -67,7 +67,17 @@ nav a[aria-current] { color: #fff; border-bottom-color: var(--neon); }
 .lang:hover { border-color: var(--neon); background: #06202d; }
 .lang:active { transform: translateY(2px); }
 
-/* macOS y Linux: siempre a la vista, también en el celular */
+/* Versiones: siempre a la vista, también en el celular */
+.versions { position: relative; border: 0; }
+.versions summary { min-height: 40px; padding: 0 14px 2px; gap: 10px; font: 700 1rem/1 var(--pixel); background: var(--panel); border: 2px solid var(--line); }
+.versions summary:hover, .versions[open] summary { color: #fff; border-color: var(--neon); background: #06202d; }
+.versions summary::after { width: 8px; height: 8px; background: none; border: solid var(--neon); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
+.versions[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.versions > div { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; background: var(--panel); border: 2px solid var(--neon); box-shadow: 0 12px 40px rgb(0 0 0 / .8); }
+.versions > div a { display: flex; align-items: center; gap: .3em; min-height: 46px; padding: 0 14px; font-weight: 600; color: #fff; text-decoration: none; white-space: nowrap; }
+.versions > div a + a { border-top: 1px solid var(--line-dim); }
+.versions > div a:hover { background: #06202d; }
+.versions small { margin-left: auto; font-weight: 700; font-size: .8rem; color: #1f1600; background: #ffb020; padding: 1px 8px; }
 .systems { display: flex; gap: 8px; }
 .systems a { display: grid; place-items: center; min-height: 40px; padding: 0 14px 2px; font: 700 1rem/1 var(--pixel); color: #fff; text-decoration: none;
   background: var(--panel); border: 2px solid var(--line); transition: transform .12s var(--ease-out); }
@@ -178,7 +188,7 @@ figcaption { margin-top: 14px; font-size: .98rem; }
 .get .logo { width: 88px; height: 88px; margin-bottom: 26px; image-rendering: pixelated; }
 .get .choose { font-size: 1.2rem; margin-bottom: 16px; }
 .pick { flex-wrap: wrap; margin-bottom: 48px; }
-.pick a { min-height: 52px; min-width: 132px; font-size: 1.2rem; }
+.pick a { min-height: 52px; min-width: 132px; font-size:  1.1rem; font-family: "Rubik", system-ui, sans-serif; }
 .guide h3 { margin-top: 56px; }
 .guide .warning { max-width: 720px; margin-bottom: 32px; padding: 18px 20px; color: #ffe2a8; background: #1f1600; border: 2px solid #ffb020; }
 .guide .warning b { display: block; margin-bottom: 4px; color: #fff; font-size: 1.15rem; }
@@ -306,14 +316,14 @@ footer a { color: #fff; }
   .lang { min-height: 40px; min-width: 44px; margin-left: auto; }
   .depth { display: none; }
   .systems { width: 100%; }
-  header .systems { order: 1; margin: 0; width: auto; flex: 1; }
+  .versions { order: 1; flex: 1; }
+  .versions summary { min-height: 44px; }
   header nav { order: 1; margin: 0; }
   nav a.updates { display: grid; place-items: center; min-height: 44px; padding: 0 12px 2px; font: 700 1rem/1 var(--pixel); color: #fff; background: var(--panel); border: 2px solid var(--line); }
   nav a.updates[aria-current] { border-color: var(--neon); }
-  header .systems a { padding: 0 8px 2px; }
   .systems a { flex: 1; min-height: 44px; }
   .pick { margin-bottom: 32px; }
-  .pick a { min-width: 0; padding: 0 8px 2px; }
+  .pick a { flex: 1 1 40%; min-width: 0; padding: 0 8px 2px; }
   .choices > div, .choices .block-btn { width: 100%; }
   .walk > li { padding-left: 0; }
   .walk > li::before { position: static; margin-bottom: 14px; }

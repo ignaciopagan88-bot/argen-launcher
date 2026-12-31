@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=1.8.0b">
+<link rel="stylesheet" href="estilo.css?v=1.8.1c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,10 +38,15 @@
       <a href="./#preguntas" data-en="FAQ">Preguntas</a>
       <a href="https://argen-hosting.web.app/">Argen Hosting</a>
     </nav>
-    <div class="systems">
-      <a href="./#macos">macOS</a>
-      <a href="./#linux">Linux</a>
-    </div>
+    <details class="versions">
+      <summary data-en="Versions">Versiones</summary>
+      <div>
+        <a href="./#windows">Windows 10 <span data-en="and">y</span> 11</a>
+        <a href="./#windows7">Windows 7 <span data-en="and">y</span> 8 <small>Beta</small></a>
+        <a href="./#linux">Linux</a>
+        <a href="./#macos">macOS <small data-en="Test">Prueba</small></a>
+      </div>
+    </details>
     <button class="lang" type="button" aria-label="English">EN</button>
   </div>
 </header>
@@ -137,6 +142,13 @@ function show(language) {
 }
 button.addEventListener("click", () => show(document.documentElement.lang === "en" ? "es" : "en"));
 show(localStorage.getItem("idioma") || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en"));
+
+// El menú Versiones se cierra al elegir, al tocar afuera o con Escape.
+const versions = document.querySelector(".versions");
+document.addEventListener("click", event => { if (!event.target.closest(".versions > summary")) versions.open = false; });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && versions.open) { versions.open = false; versions.querySelector("summary").focus(); }
+});
 
 // Un enlace directo a una noticia la abre.
 function reveal() {

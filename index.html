@@ -16,14 +16,14 @@
 <link rel="canonical" href="https://argen-launcher.web.app/">
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"WebSite","name":"Argen Launcher","alternateName":"ArgenLauncher","url":"https://argen-launcher.web.app/"},
- {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Argen Launcher","url":"https://argen-launcher.web.app/","image":"https://argen-launcher.web.app/img/icono.png","operatingSystem":"Windows 10, Windows 11, macOS 14, Linux","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://github.com/ignaciopagan88-bot/argen-launcher"}]
+ {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Argen Launcher","url":"https://argen-launcher.web.app/","image":"https://argen-launcher.web.app/img/icono.png","operatingSystem":"Windows 7, Windows 8, Windows 10, Windows 11, macOS 14, Linux","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://github.com/ignaciopagan88-bot/argen-launcher"}]
 </script>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=1.8.0b">
+<link rel="stylesheet" href="estilo.css?v=1.8.1c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -52,10 +52,15 @@
       <a href="#preguntas" data-i18n="nav_faq">Preguntas</a>
       <a href="https://argen-hosting.web.app/">Argen Hosting</a>
     </nav>
-    <div class="systems">
-      <a href="#macos">macOS</a>
-      <a href="#linux">Linux</a>
-    </div>
+    <details class="versions">
+      <summary data-en="Versions">Versiones</summary>
+      <div>
+        <a href="#windows">Windows 10 <span data-en="and">y</span> 11</a>
+        <a href="#windows7">Windows 7 <span data-en="and">y</span> 8 <small>Beta</small></a>
+        <a href="#linux">Linux</a>
+        <a href="#macos">macOS <small data-en="Test">Prueba</small></a>
+      </div>
+    </details>
     <div class="depth" aria-hidden="true"><span class="y num">Y 72</span><span class="name" data-i18n="layer_sky">Cielo</span></div>
     <button class="lang" type="button" aria-label="English" data-i18n-label="switch_label">EN</button>
   </div>
@@ -165,9 +170,10 @@
         <h2 data-i18n="dl_title">Descargá Argen Launcher</h2>
         <p class="choose" data-i18n="dl_choose">¿Qué tiene tu computadora?</p>
         <div class="systems pick">
-          <a href="#windows">Windows</a>
-          <a href="#macos">macOS</a>
+          <a href="#windows">Windows 10 / 11</a>
+          <a href="#windows7">Windows 7 / 8</a>
           <a href="#linux">Linux</a>
+          <a href="#macos">macOS</a>
         </div>
       <div class="download panel" id="windows">
         <div>
@@ -184,6 +190,49 @@
           <li><span data-i18n-html="step3">Elegí la carpeta, marcá los accesos directos que quieras y tocá <b>Instalar</b>.</span></li>
         </ol>
       </div>
+        <div class="panel guide" id="windows7">
+      <p class="warning" data-en="<b>This is a beta: it may fail.</b> It opens and installs Minecraft on our computer with Windows 11, but we have not yet been able to try it on a real PC with Windows 7 or 8."><b>Es una beta: puede fallar.</b> En nuestra computadora con Windows 11 abre e instala Minecraft, pero todavía no pudimos probarla en una PC real con Windows 7 u 8.</p>
+      <p class="lead" data-en="The launcher for older PCs, with the same look and sections. If you have Windows 10 or 11, use <b>the other version</b>.">El launcher para las PC más viejas, con el mismo diseño y las mismas secciones. Si tenés Windows 10 u 11, usá <b>la otra versión</b>.</p>
+      <div class="choices">
+        <div>
+          <a class="block-btn" href="https://github.com/ignaciopagan88-bot/argen-launcher/releases/download/v1.8.1-win7-beta/ArgenLauncher-Windows-7-8-Beta.zip">
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+            <span data-en="Download the beta">Descargar la beta</span>
+          </a>
+        </div>
+      </div>
+      <p class="meta" data-en="Free · Windows 7 SP1, 8 and 8.1 · 64-bit only · v1.8.1 beta · 47 MB">Gratis · Windows 7 SP1, 8 y 8.1 · solo 64 bits · v1.8.1 beta · 47 MB</p>
+      <h3 data-en="How to open it">Cómo abrirlo</h3>
+      <ol class="walk">
+        <li>
+          <h4 data-en="Extract the file">Extraé el archivo</h4>
+          <p data-en="It is a <b>.zip</b>. Right-click it, choose <b>Extract All</b> and pick where to keep the folder. There is no installer yet.">Es un <b>.zip</b>. Hacé clic derecho, tocá <b>Extraer todo</b> y elegí dónde dejar la carpeta. Todavía no tiene instalador.</p>
+        </li>
+        <li>
+          <h4 data-en="Open the launcher">Abrí el launcher</h4>
+          <p data-en="Inside the folder, open <b>Argen Launcher Win7.exe</b>. Do not take it out of the folder: it needs the other files.">Dentro de la carpeta, abrí <b>Argen Launcher Win7.exe</b>. No lo saques de ahí: necesita los demás archivos.</p>
+        </li>
+        <li>
+          <h4 data-en="Start with Minecraft 1.16.5 or older">Empezá por Minecraft 1.16.5 o anterior</h4>
+          <p data-en="Those are the ones most likely to work. From 1.17 on they may not open, and from 1.20.5 on they probably will not.">Son las que más chances tienen de andar. De la 1.17 en adelante pueden no abrir, y de la 1.20.5 en adelante es probable que no abran.</p>
+        </li>
+      </ol>
+      <div class="faq help">
+      <h3 data-en="If something goes wrong">Si algo no anda</h3>
+      <details>
+        <summary data-en="It says an api-ms-win-crt file is missing">Dice que falta un archivo api-ms-win-crt</summary>
+        <p data-en="Install the free Microsoft update <a href=&quot;https://support.microsoft.com/kb/2999226&quot;>KB2999226</a> and open the launcher again. Windows 7 also needs Service Pack 1.">Instalá la actualización gratis de Microsoft <a href="https://support.microsoft.com/kb/2999226">KB2999226</a> y volvé a abrir el launcher. Windows 7 también necesita el Service Pack 1.</p>
+      </details>
+      <details>
+        <summary data-en="Minecraft closes with an OpenGL error">Minecraft se cierra con un error de OpenGL</summary>
+        <p data-en="Install the graphics driver from your card's manufacturer (Intel, NVIDIA or AMD). The one Windows brings is usually not enough.">Instalá el driver de video del fabricante de tu placa (Intel, NVIDIA o AMD). El que trae Windows no suele alcanzar.</p>
+      </details>
+      <details>
+        <summary data-en="Where are my worlds? How do I remove it?">¿Dónde quedan mis mundos? ¿Cómo lo borro?</summary>
+        <p data-en="Everything is stored in <b>%APPDATA%\.argenlauncher-win7</b>. To remove the launcher, delete its folder: your worlds stay there until you delete them.">Todo se guarda en <b>%APPDATA%\.argenlauncher-win7</b>. Para sacar el launcher, borrá su carpeta: tus mundos quedan ahí hasta que los borres.</p>
+      </details>
+      </div>
+        </div>
         <div class="panel guide" id="macos">
       <p class="warning" data-en="<b>The Mac version is not 100% functional yet: it may fail.</b> The launcher opens and installs Minecraft, but we have not yet been able to confirm that the game displays properly on a real Mac."><b>La versión para Mac todavía no es 100% funcional: puede fallar.</b> El launcher abre e instala Minecraft, pero todavía no pudimos confirmar que el juego se vea bien en una Mac real.</p>
       <p class="lead" data-en="For now it is only for Macs with an Apple chip. To find out which one you have, open the Apple menu (top left) and click <b>About This Mac</b>.">Por ahora es solo para Mac con chip Apple. Para saber cuál tenés, abrí el menú Apple (la manzana, arriba a la izquierda) y tocá <b>Acerca de esta Mac</b>.</p>
@@ -335,8 +384,8 @@
         <p data-i18n-html="a3">En Windows, en <b>%APPDATA%\.argenlauncher</b>. Si desinstalás el launcher, se conservan salvo que marques borrarlos.</p>
       </details>
       <details>
-        <summary data-i18n="q4">¿Funciona en Mac o Linux?</summary>
-        <p data-i18n-html="a4">En Linux, sí. En Mac hay una versión de prueba para chip Apple que puede fallar. Elegí <a href="#macos">macOS</a> o <a href="#linux">Linux</a> en la sección Descargar: ahí están el archivo y las instrucciones paso a paso.</p>
+        <summary data-i18n="q4">¿Funciona en Mac, Linux o Windows 7 y 8?</summary>
+        <p data-i18n-html="a4">En Linux, sí. En Mac con chip Apple y en Windows 7 y 8 hay versiones de prueba que pueden fallar. Elegí <a href="#linux">Linux</a>, <a href="#macos">macOS</a> o <a href="#windows7">Windows 7 y 8</a> en la sección Descargar: ahí están el archivo y las instrucciones paso a paso.</p>
       </details>
     </div>
     <footer>
@@ -389,7 +438,7 @@ const EN = {
   x6_title: "Time played", x6_text: "Each instance keeps track of how many hours you've put into it.",
   dl_title: "Download Argen Launcher",
   dl_choose: "What does your computer run?",
-  download_macos: "Download for macOS", download_linux: "Download for Linux",
+  download_macos: "Download for macOS", download_linux: "Download for Linux", download_windows7: "Download for Windows 7 and 8",
   hero_meta: "Free · Windows, macOS and Linux",
   dl_lead: "One installer with everything inside. Choose where to install it and you're done.",
   all_versions: "All versions",
@@ -400,7 +449,7 @@ const EN = {
   q1: "How much does it cost?", a1: "Nothing. Argen Launcher is free.",
   q2: "Do I need to install Java?", a2: "No. Each Minecraft version downloads with the Java it needs the first time you open it.",
   q3: "Where are my worlds kept?", a3: "On Windows, in <b>%APPDATA%\\.argenlauncher</b>. If you uninstall the launcher they're kept unless you choose to delete them.",
-  q4: "Does it work on Mac or Linux?", a4: 'On Linux, yes. On Mac there is a test version for Apple chips that may fail. Choose <a href="#macos">macOS</a> or <a href="#linux">Linux</a> in the Download section for the file and step-by-step instructions.',
+  q4: "Does it work on Mac, Linux or Windows 7 and 8?", a4: 'On Linux, yes. For Macs with an Apple chip and for Windows 7 and 8 there are test versions that may fail. Choose <a href="#linux">Linux</a>, <a href="#macos">macOS</a> or <a href="#windows7">Windows 7 and 8</a> in the Download section for the file and step-by-step instructions.',
   disclaimer: "Argen Launcher is not an official Minecraft product and is not associated with Mojang or Microsoft. If you enjoy the game, support its makers by buying it."
 };
 const ES = {};
@@ -413,7 +462,7 @@ nodes.forEach(node => {  // el HTML ya está en español: se guarda para poder v
   else ES[key] = node.textContent;
 });
 ES.switch_label = "English";
-ES.download_macos = "Descargar para macOS"; ES.download_linux = "Descargar para Linux";
+ES.download_macos = "Descargar para macOS"; ES.download_linux = "Descargar para Linux"; ES.download_windows7 = "Descargar para Windows 7 y 8";
 const guides = [...document.querySelectorAll("[data-en]")];  // las guías traen el inglés en data-en
 guides.forEach(node => { node.dataset.es = node.innerHTML; });
 ES.layer_dirt = "Tierra"; ES.layer_stone = "Piedra"; ES.layer_deep = "Pizarra"; ES.layer_bedrock = "Roca madre";
@@ -458,7 +507,7 @@ addEventListener("resize", updateDepth);
 
 // Descargas: se ve un sistema por vez, el del enlace o, si no dice, el de esta computadora.
 const agent = navigator.userAgent, panels = [...document.querySelectorAll(".panel")];
-const mine = /Macintosh/.test(agent) && !navigator.maxTouchPoints ? "macos" : /Linux/.test(agent) && !/Android/.test(agent) ? "linux" : "windows";
+const mine = /Macintosh/.test(agent) && !navigator.maxTouchPoints ? "macos" : /Linux/.test(agent) && !/Android/.test(agent) ? "linux" : /Windows NT 6\.[1-3]/.test(agent) ? "windows7" : "windows";
 function pick() {
   const asked = panels.some(panel => "#" + panel.id === location.hash);
   const chosen = asked ? location.hash.slice(1) : mine;
@@ -467,13 +516,20 @@ function pick() {
   if (asked) document.querySelector("#descargar").scrollIntoView();
 }
 addEventListener("hashchange", pick);
-document.querySelectorAll('a[href="#macos"], a[href="#linux"], a[href="#windows"]').forEach(link => // el mismo enlace dos veces no avisa
+document.querySelectorAll('a[href="#macos"], a[href="#linux"], a[href="#windows"], a[href="#windows7"]').forEach(link => // el mismo enlace dos veces no avisa
   link.addEventListener("click", () => { if (link.hash === location.hash) pick(); }));
 if (mine !== "windows") {
   const main = document.querySelector(".hero .block-btn");
   main.href = "#" + mine;
   main.querySelector("span").dataset.i18n = "download_" + mine;
 }
+
+// El menú Versiones se cierra al elegir, al tocar afuera o con Escape.
+const versions = document.querySelector(".versions");
+document.addEventListener("click", event => { if (!event.target.closest(".versions > summary")) versions.open = false; });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && versions.open) { versions.open = false; versions.querySelector("summary").focus(); }
+});
 
 document.querySelectorAll(".command button").forEach(copy => {
   copy.setAttribute("aria-live", "polite");
