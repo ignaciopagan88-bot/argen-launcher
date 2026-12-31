@@ -323,7 +323,7 @@ footer a { color: #fff; }
   nav a.updates[aria-current] { border-color: var(--neon); }
   .systems a { flex: 1; min-height: 44px; }
   .pick { margin-bottom: 32px; }
-  .pick a { flex: 1 1 40%; min-width: 0; padding: 0 8px 2px; }
+  .pick a { flex: 1 1 40%; min-width: 0; padding: 0 4px 2px; font-size: clamp(.85rem, 4.2vw, 1rem); white-space: nowrap; }
   .choices > div, .choices .block-btn { width: 100%; }
   .walk > li { padding-left: 0; }
   .walk > li::before { position: static; margin-bottom: 14px; }
